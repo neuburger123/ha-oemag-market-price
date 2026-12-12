@@ -1,0 +1,17 @@
+{
+  "entity": {
+    "sensor": {
+      "market_price": { "default": "mdi:solar-power-variant" },
+      "current_price": { "default": "mdi:cash-clock" },
+      "revenue_this_month": { "default": "mdi:cash-plus" },
+      "revenue_last_month": { "default": "mdi:cash-check" },
+      "revenue_this_year": { "default": "mdi:cash-multiple" },
+      "last_price_fetch": { "default": "mdi:web-clock" },
+      "last_calculation": { "default": "mdi:calculator-variant" }
+    }
+  },
+  "services": {
+    "recalculate": { "service": "mdi:calculator-variant" },
+    "set_price": { "service": "mdi:cash-edit" }
+  }
+}

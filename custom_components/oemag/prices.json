@@ -1,0 +1,518 @@
+{
+  "_comment": "Built-in prices. Quarterly: E-Control market price (Marktpreis gemäß § 20 ÖSG 2002 / § 41 ÖSG 2012), used by OeMAG for each month of the quarter until 2023. Monthly: OeMAG market price for photovoltaics since 2024. Archive: https://www.e-control.at/marktteilnehmer/oeko-energie/marktpreis-archiv",
+  "quarterly": {
+    "2003-Q1": {
+      "eur_per_mwh": 24.5,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2003-Q2": {
+      "eur_per_mwh": 25.43,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2003-Q3": {
+      "eur_per_mwh": 28.41,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2003-Q4": {
+      "eur_per_mwh": 29.62,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2004-Q1": {
+      "eur_per_mwh": 32.85,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2004-Q2": {
+      "eur_per_mwh": 30.27,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2004-Q3": {
+      "eur_per_mwh": 34.59,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2004-Q4": {
+      "eur_per_mwh": 34.63,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2005-Q1": {
+      "eur_per_mwh": 33.48,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2005-Q2": {
+      "eur_per_mwh": 36.46,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2005-Q3": {
+      "eur_per_mwh": 47.85,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2005-Q4": {
+      "eur_per_mwh": 45.11,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2006-Q1": {
+      "eur_per_mwh": 52.53,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2006-Q2": {
+      "eur_per_mwh": 58.2,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2006-Q3": {
+      "eur_per_mwh": 53.48,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2006-Q4": {
+      "eur_per_mwh": 53.18,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2007-Q1": {
+      "eur_per_mwh": 51.55,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2007-Q2": {
+      "eur_per_mwh": 43.91,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2007-Q3": {
+      "eur_per_mwh": 49.64,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2007-Q4": {
+      "eur_per_mwh": 52.17,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2008-Q1": {
+      "eur_per_mwh": 60.76,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2008-Q2": {
+      "eur_per_mwh": 63.8,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2008-Q3": {
+      "eur_per_mwh": 84.95,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2008-Q4": {
+      "eur_per_mwh": 81.78,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2009-Q1": {
+      "eur_per_mwh": 55.99,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2009-Q2": {
+      "eur_per_mwh": 43.28,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2009-Q3": {
+      "eur_per_mwh": 44.87,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2009-Q4": {
+      "eur_per_mwh": 44.57,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2010-Q1": {
+      "eur_per_mwh": 44.43,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2010-Q2": {
+      "eur_per_mwh": 41.66,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2010-Q3": {
+      "eur_per_mwh": 52.03,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2010-Q4": {
+      "eur_per_mwh": 48.47,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2011-Q1": {
+      "eur_per_mwh": 51.0,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2011-Q2": {
+      "eur_per_mwh": 60.39,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2011-Q3": {
+      "eur_per_mwh": 57.99,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2011-Q4": {
+      "eur_per_mwh": 56.76,
+      "source": "E-Control, Marktpreis_Übersicht 2003-2011.pdf"
+    },
+    "2012-Q1": {
+      "eur_per_mwh": 52.3,
+      "source": "E-Control, Marktpreisermittlung 2012"
+    },
+    "2012-Q2": {
+      "eur_per_mwh": 49.29,
+      "source": "E-Control, Marktpreisermittlung 2012"
+    },
+    "2012-Q3": {
+      "eur_per_mwh": 46.34,
+      "source": "E-Control, Marktpreisermittlung 2012"
+    },
+    "2012-Q4": {
+      "eur_per_mwh": 46.8,
+      "source": "E-Control, Marktpreisermittlung 2012"
+    },
+    "2013-Q1": {
+      "eur_per_mwh": 45.24,
+      "source": "E-Control, Marktpreisermittlung 2013"
+    },
+    "2013-Q2": {
+      "eur_per_mwh": 40.08,
+      "source": "E-Control, Marktpreisermittlung 2013"
+    },
+    "2013-Q3": {
+      "eur_per_mwh": 36.81,
+      "source": "E-Control, Marktpreisermittlung 2013"
+    },
+    "2013-Q4": {
+      "eur_per_mwh": 38.81,
+      "source": "E-Control, Marktpreisermittlung 2013"
+    },
+    "2014-Q1": {
+      "eur_per_mwh": 37.49,
+      "source": "E-Control, Marktpreisermittlung 2014"
+    },
+    "2014-Q2": {
+      "eur_per_mwh": 34.92,
+      "source": "E-Control, Marktpreisermittlung 2014"
+    },
+    "2014-Q3": {
+      "eur_per_mwh": 34.42,
+      "source": "E-Control, Marktpreisermittlung 2014"
+    },
+    "2014-Q4": {
+      "eur_per_mwh": 34.56,
+      "source": "E-Control, Marktpreisermittlung 2014"
+    },
+    "2015-Q1": {
+      "eur_per_mwh": 34.29,
+      "source": "E-Control, Marktpreisermittlung 2015"
+    },
+    "2015-Q2": {
+      "eur_per_mwh": 33.0,
+      "source": "E-Control, Marktpreisermittlung 2015"
+    },
+    "2015-Q3": {
+      "eur_per_mwh": 32.25,
+      "source": "E-Control, Marktpreisermittlung 2015"
+    },
+    "2015-Q4": {
+      "eur_per_mwh": 29.52,
+      "source": "E-Control, Marktpreisermittlung 2015"
+    },
+    "2016-Q1": {
+      "eur_per_mwh": 28.08,
+      "source": "E-Control, Marktpreisermittlung 2016"
+    },
+    "2016-Q2": {
+      "eur_per_mwh": 23.43,
+      "source": "E-Control, Marktpreisermittlung 2016"
+    },
+    "2016-Q3": {
+      "eur_per_mwh": 28.0,
+      "source": "E-Control, Marktpreisermittlung 2016"
+    },
+    "2016-Q4": {
+      "eur_per_mwh": 28.59,
+      "source": "E-Control, Marktpreisermittlung 2016"
+    },
+    "2017-Q1": {
+      "eur_per_mwh": 33.52,
+      "source": "E-Control, Marktpreisermittlung 2017"
+    },
+    "2017-Q2": {
+      "eur_per_mwh": 30.88,
+      "source": "E-Control, Marktpreisermittlung 2017"
+    },
+    "2017-Q3": {
+      "eur_per_mwh": 32.39,
+      "source": "E-Control, Marktpreisermittlung 2017"
+    },
+    "2017-Q4": {
+      "eur_per_mwh": 36.23,
+      "source": "E-Control, Marktpreisermittlung 2017"
+    },
+    "2018-Q1": {
+      "eur_per_mwh": 37.91,
+      "source": "E-Control, Marktpreisermittlung 2018"
+    },
+    "2018-Q2": {
+      "eur_per_mwh": 37.25,
+      "source": "E-Control, Marktpreisermittlung 2018"
+    },
+    "2018-Q3": {
+      "eur_per_mwh": 45.14,
+      "source": "E-Control, Marktpreisermittlung 2018"
+    },
+    "2018-Q4": {
+      "eur_per_mwh": 57.62,
+      "source": "E-Control, Marktpreisermittlung 2018"
+    },
+    "2019-Q1": {
+      "eur_per_mwh": 58.08,
+      "source": "E-Control, Marktpreis_Tabelle_1Q2019.png"
+    },
+    "2019-Q2": {
+      "eur_per_mwh": 47.4,
+      "source": "E-Control, Marktpreis_Tabelle_2Q2019.png"
+    },
+    "2019-Q3": {
+      "eur_per_mwh": 48.35,
+      "source": "E-Control, Marktpreis_Tabelle_3Q2019.png"
+    },
+    "2019-Q4": {
+      "eur_per_mwh": 50.11,
+      "source": "E-Control, Marktpreis_Tabelle_4Q2019.png"
+    },
+    "2020-Q1": {
+      "eur_per_mwh": 45.06,
+      "source": "E-Control, Marktpreis_Tabelle_1Q2020.png"
+    },
+    "2020-Q2": {
+      "eur_per_mwh": 32.35,
+      "source": "E-Control, Marktpreis_Tabelle_2Q2020.png"
+    },
+    "2020-Q3": {
+      "eur_per_mwh": 39.99,
+      "source": "E-Control, Marktpreis_Tabelle_3Q2020.png"
+    },
+    "2020-Q4": {
+      "eur_per_mwh": 42.32,
+      "source": "E-Control, Marktpreis_Tabelle_4Q2020.png"
+    },
+    "2021-Q1": {
+      "eur_per_mwh": 49.63,
+      "source": "E-Control, Marktpreis_Tabelle_1Q2021.png"
+    },
+    "2021-Q2": {
+      "eur_per_mwh": 57.35,
+      "source": "E-Control, Marktpreis_Tabelle_2Q2021.png"
+    },
+    "2021-Q3": {
+      "eur_per_mwh": 78.41,
+      "source": "E-Control, Marktpreis_Tabelle_3Q2021.png"
+    },
+    "2021-Q4": {
+      "eur_per_mwh": 126.56,
+      "source": "E-Control, Marktpreis_Tabelle_4Q2021.png"
+    },
+    "2022-Q1": {
+      "eur_per_mwh": 258.58,
+      "source": "E-Control, Marktpreis_Tabelle_1Q2022.png"
+    },
+    "2022-Q2": {
+      "eur_per_mwh": 256.89,
+      "source": "E-Control, Marktpreis_Tabelle_2Q2022.png"
+    },
+    "2022-Q3": {
+      "eur_per_mwh": 307.29,
+      "source": "E-Control, Marktpreis_Tabelle_3Q2022.png"
+    },
+    "2022-Q4": {
+      "eur_per_mwh": 514.5,
+      "source": "E-Control, Marktpreis_Tabelle_4Q2022.png"
+    },
+    "2023-Q1": {
+      "eur_per_mwh": 268.63,
+      "source": "E-Control, Marktpreis_Tabelle_1Q2023.png"
+    },
+    "2023-Q2": {
+      "eur_per_mwh": 144.57,
+      "source": "E-Control, Marktpreis_Tabelle_2Q2023.png"
+    },
+    "2023-Q3": {
+      "eur_per_mwh": 136.91,
+      "source": "E-Control, Marktpreis_Tabelle_3Q2023.png"
+    },
+    "2023-Q4": {
+      "eur_per_mwh": 124.64,
+      "source": "E-Control, Marktpreis_Tabelle_4Q2023.png"
+    }
+  },
+  "monthly": {
+    "2024-01": {
+      "ct_per_kwh": 8.137,
+      "basis": "day_ahead",
+      "source": "OeMAG, Marktpreise_2024.pdf"
+    },
+    "2024-02": {
+      "ct_per_kwh": 6.293,
+      "basis": "day_ahead",
+      "source": "OeMAG, Marktpreise_2024.pdf"
+    },
+    "2024-03": {
+      "ct_per_kwh": 5.776,
+      "basis": "floor_60",
+      "source": "OeMAG, Marktpreise_2024.pdf"
+    },
+    "2024-04": {
+      "ct_per_kwh": 4.655,
+      "basis": "floor_60",
+      "source": "OeMAG, Marktpreise_2024.pdf"
+    },
+    "2024-05": {
+      "ct_per_kwh": 4.655,
+      "basis": "floor_60",
+      "source": "OeMAG, Marktpreise_2024.pdf"
+    },
+    "2024-06": {
+      "ct_per_kwh": 4.655,
+      "basis": "floor_60",
+      "source": "OeMAG, Marktpreise_2024.pdf"
+    },
+    "2024-07": {
+      "ct_per_kwh": 5.339,
+      "basis": "floor_60",
+      "source": "OeMAG, Marktpreise_2024.pdf"
+    },
+    "2024-08": {
+      "ct_per_kwh": 5.827,
+      "basis": "day_ahead",
+      "source": "OeMAG, Marktpreise_2024.pdf"
+    },
+    "2024-09": {
+      "ct_per_kwh": 6.038,
+      "basis": "day_ahead",
+      "source": "OeMAG, Marktpreise_2024.pdf"
+    },
+    "2024-10": {
+      "ct_per_kwh": 6.867,
+      "basis": "day_ahead",
+      "source": "OeMAG, Marktpreise_2024.pdf"
+    },
+    "2024-11": {
+      "ct_per_kwh": 8.7,
+      "basis": "cap",
+      "source": "OeMAG, Marktpreise_2024.pdf"
+    },
+    "2024-12": {
+      "ct_per_kwh": 8.7,
+      "basis": "cap",
+      "source": "OeMAG, Marktpreise_2024.pdf"
+    },
+    "2025-01": {
+      "ct_per_kwh": 9.73,
+      "basis": "cap",
+      "source": "OeMAG, Marktpreise_2025.pdf"
+    },
+    "2025-02": {
+      "ct_per_kwh": 9.73,
+      "basis": "cap",
+      "source": "OeMAG, Marktpreise_2025.pdf"
+    },
+    "2025-03": {
+      "ct_per_kwh": 6.007,
+      "basis": "day_ahead",
+      "source": "OeMAG, Marktpreise_2025.pdf"
+    },
+    "2025-04": {
+      "ct_per_kwh": 5.855,
+      "basis": "floor_60",
+      "source": "OeMAG, Marktpreise_2025.pdf"
+    },
+    "2025-05": {
+      "ct_per_kwh": 5.855,
+      "basis": "floor_60",
+      "source": "OeMAG, Marktpreise_2025.pdf"
+    },
+    "2025-06": {
+      "ct_per_kwh": 5.855,
+      "basis": "floor_60",
+      "source": "OeMAG, Marktpreise_2025.pdf"
+    },
+    "2025-07": {
+      "ct_per_kwh": 5.965,
+      "basis": "day_ahead",
+      "source": "OeMAG, Marktpreise_2025.pdf"
+    },
+    "2025-08": {
+      "ct_per_kwh": 5.892,
+      "basis": "floor_60",
+      "source": "OeMAG, Marktpreise_2025.pdf"
+    },
+    "2025-09": {
+      "ct_per_kwh": 5.892,
+      "basis": "floor_60",
+      "source": "OeMAG, Marktpreise_2025.pdf"
+    },
+    "2025-10": {
+      "ct_per_kwh": 9.008,
+      "basis": "day_ahead",
+      "source": "OeMAG, Marktpreise_2025.pdf"
+    },
+    "2025-11": {
+      "ct_per_kwh": 9.167,
+      "basis": "cap",
+      "source": "OeMAG, Marktpreise_2025.pdf"
+    },
+    "2025-12": {
+      "ct_per_kwh": 9.167,
+      "basis": "cap",
+      "source": "OeMAG, Marktpreise_2025.pdf"
+    },
+    "2026-01": {
+      "ct_per_kwh": 8.842,
+      "basis": "cap",
+      "source": "OeMAG, oem-ag.at/marktpreis"
+    },
+    "2026-02": {
+      "ct_per_kwh": 8.457,
+      "basis": "day_ahead",
+      "source": "OeMAG, oem-ag.at/marktpreis"
+    },
+    "2026-03": {
+      "ct_per_kwh": 5.72,
+      "basis": "day_ahead",
+      "source": "OeMAG, oem-ag.at/marktpreis"
+    },
+    "2026-04": {
+      "ct_per_kwh": 6.772,
+      "basis": "floor_60",
+      "source": "OeMAG, oem-ag.at/marktpreis"
+    },
+    "2026-05": {
+      "ct_per_kwh": 6.772,
+      "basis": "floor_60",
+      "source": "OeMAG, oem-ag.at/marktpreis"
+    },
+    "2026-06": {
+      "ct_per_kwh": 6.772,
+      "basis": "floor_60",
+      "source": "OeMAG, oem-ag.at/marktpreis"
+    },
+    "2026-07": {
+      "ct_per_kwh": 6.146,
+      "basis": "floor_60",
+      "source": "OeMAG, oem-ag.at/marktpreis"
+    },
+    "2026-08": {
+      "ct_per_kwh": 8.997,
+      "basis": "day_ahead",
+      "source": "OeMAG, oem-ag.at/marktpreis"
+    },
+    "2026-09": {
+      "ct_per_kwh": 10.168,
+      "basis": "day_ahead",
+      "source": "OeMAG, oem-ag.at/marktpreis"
+    },
+    "2026-10": {
+      "ct_per_kwh": 14.874,
+      "basis": "cap",
+      "source": "OeMAG, oem-ag.at/marktpreis"
+    },
+    "2026-11": {
+      "ct_per_kwh": 14.874,
+      "basis": "cap",
+      "source": "OeMAG, oem-ag.at/marktpreis"
+    }
+  }
+}

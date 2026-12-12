@@ -1,0 +1,14 @@
+{
+  "domain": "oemag",
+  "name": "OeMAG Feed-in Revenue",
+  "codeowners": ["@neuburger123"],
+  "config_flow": true,
+  "dependencies": ["recorder"],
+  "documentation": "https://github.com/neuburger123/ha-oemag-market-price",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/neuburger123/ha-oemag-market-price/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

@@ -1,0 +1,21 @@
+recalculate:
+  fields:
+    from_date:
+      selector:
+        date:
+set_price:
+  fields:
+    month:
+      required: true
+      example: "2023-12"
+      selector:
+        text:
+    price:
+      example: 12.464
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 0.001
+          unit_of_measurement: ct/kWh
+          mode: box

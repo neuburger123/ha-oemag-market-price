@@ -1,0 +1,221 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "OeMAG is already set up. Only one entry is possible."
+    },
+    "error": {
+      "not_energy_statistic": "This sensor has no energy statistic with a running total (kWh).",
+      "statistic_not_found": "This sensor has no long-term statistics yet. Choose a sensor that is recorded."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "export_statistic": "Grid feed-in meter"
+        },
+        "data_description": {
+          "export_statistic": "Energy sensor of the electricity fed into the grid, for example the grid export total of your inverter."
+        },
+        "description": "Calculates the revenue of your grid feed-in with the monthly OeMAG market price for photovoltaics for the whole recorded history (prices from 2003 on are built in) and writes it as the statistic `oemag:feed_in_revenue`. Afterwards select it in the energy dashboard as the compensation of your grid feed-in.\n\nPrices, price page and recalculation can be changed later under **Configure**.\n\n*Unofficial integration, not affiliated with OeMAG.*",
+        "title": "OeMAG feed-in revenue"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_price": {
+        "name": "Price current month",
+        "state_attributes": {
+          "basis": {
+            "name": "Basis",
+            "state": {
+              "cap": "Cap § 41 (1) ÖSG",
+              "day_ahead": "Volume-weighted day-ahead price",
+              "floor_60": "60 % floor",
+              "quarterly": "Quarterly price (E-Control)"
+            }
+          },
+          "month": {
+            "name": "Month"
+          },
+          "provisional": {
+            "name": "Provisional",
+            "state": {
+              "false": "No",
+              "true": "Yes"
+            }
+          },
+          "status": {
+            "name": "Status",
+            "state": {
+              "final": "final",
+              "own": "own price",
+              "provisional": "provisional"
+            }
+          }
+        }
+      },
+      "last_calculation": {
+        "name": "Last calculation"
+      },
+      "last_price_fetch": {
+        "name": "Last price download"
+      },
+      "market_price": {
+        "name": "Market price latest published",
+        "state_attributes": {
+          "basis": {
+            "name": "Basis",
+            "state": {
+              "cap": "Cap § 41 (1) ÖSG",
+              "day_ahead": "Volume-weighted day-ahead price",
+              "floor_60": "60 % floor",
+              "quarterly": "Quarterly price (E-Control)"
+            }
+          },
+          "month": {
+            "name": "Month"
+          },
+          "source": {
+            "name": "Source",
+            "state": {
+              "builtin": "Built in",
+              "manual": "Set manually",
+              "web": "oem-ag.at"
+            }
+          }
+        }
+      },
+      "revenue_last_month": {
+        "name": "Revenue last month"
+      },
+      "revenue_this_month": {
+        "name": "Revenue this month",
+        "state_attributes": {
+          "provisional": {
+            "name": "Provisional",
+            "state": {
+              "false": "No",
+              "true": "Yes"
+            }
+          }
+        }
+      },
+      "revenue_this_year": {
+        "name": "Revenue this year"
+      }
+    }
+  },
+  "exceptions": {
+    "calculation_failed": {
+      "message": "The feed-in revenue could not be calculated. It will be tried again with the next update; see the log for details."
+    },
+    "meter_missing": {
+      "message": "The feed-in meter {meter} has no long-term statistics. Select it again under Configure → Settings."
+    },
+    "not_loaded": {
+      "message": "The OeMAG integration is not set up or not loaded."
+    }
+  },
+  "issues": {
+    "meter_missing": {
+      "description": "The feed-in meter `{meter}` has no long-term statistics any more, for example because the sensor was renamed or removed. The feed-in revenue is not calculated until this is fixed.\n\n1. Open **Settings → Devices & services → OeMAG → Configure → Settings**.\n2. Select the feed-in meter again (its new name if it was renamed) and save.\n\nThe whole history is then calculated again with the selected meter and this message disappears.",
+      "title": "OeMAG: feed-in meter {meter} not found"
+    },
+    "price_fetch_failed": {
+      "description": "The OeMAG market prices could not be read from {url} for {days} days in a row. The revenue is still calculated with the last known prices, so new months stay provisional.\n\n1. Open {url} and check that the page shows the table \"Marktpreise\".\n2. If the page works, the integration may need an update: check for an update of the OeMAG integration in the Marketplace.\n3. Until then, enter a missing price with the action `oemag.set_price`.\n\nThis message disappears after the next successful download.",
+      "title": "OeMAG prices cannot be downloaded"
+    },
+    "price_missing": {
+      "description": "OeMAG has not published the market price for {month} yet, or it could not be read. The month is calculated provisionally with the price of the month before.\n\nOeMAG usually publishes the price in the first days of the following month on {url}. If it is published there, enter it with the action `oemag.set_price` (month {month}). This message disappears once the price is known.",
+      "title": "OeMAG price for {month} missing"
+    }
+  },
+  "options": {
+    "abort": {
+      "cannot_connect": "The price page {url} could not be reached.",
+      "no_changes": "No price was changed.",
+      "no_price_table": "No price table for photovoltaics was found on {url}. Check the address under Settings."
+    },
+    "error": {
+      "invalid_price": "Please enter a price between 0 and 100 ct/kWh: {fields}",
+      "invalid_url": "Enter an address starting with http:// or https://.",
+      "not_energy_statistic": "This sensor has no energy statistic with a running total (kWh).",
+      "statistic_not_found": "This sensor has no long-term statistics yet. Choose a sensor that is recorded."
+    },
+    "step": {
+      "download": {
+        "data": {
+          "from_date": "Calculate again from"
+        },
+        "data_description": {
+          "from_date": "Revenue from this day on is calculated again with the new prices."
+        },
+        "description": "{count} months were read from {url}. Changes compared to the prices used now (your own prices stay):\n\n| Month | Now | New |\n|---|---:|---:|\n{changes}\n\nChoose from which day the revenue is calculated again. To update the whole history choose {earliest}.",
+        "title": "Download prices again"
+      },
+      "help": {
+        "description": "**What it does**\nEvery hour (at minute {minute}) the integration takes the energy fed into the grid in each hour from the long-term statistics of your meter and multiplies it by the market price of that month. The euro amounts are written as the statistic `oemag:feed_in_revenue`. The energy dashboard only reads these amounts, so corrections show up there automatically, also for past months.\n\n**Where the prices come from**\n1. Prices set by you in the price table – always used first.\n2. Prices downloaded from OeMAG – once a night between 03:00 and 06:00 (each installation at its own time) and after every start of Home Assistant (unless the last download is less than an hour old). A failed download is retried every hour.\n3. Built-in prices – quarterly market price of E-Control for 2003–2023 (used by OeMAG for every month of the quarter) and the monthly OeMAG prices since 2024.\n\n**Provisional months**\nOeMAG publishes the price of a month only in the first days of the following month. Until then the month is calculated with the latest known price. As soon as the real price is known, the revenue is calculated again from that month.\n\n**Energy dashboard**\nEnergy dashboard → Grid → edit the grid feed-in → Compensation: \"Use a statistic\" → \"OeMAG feed-in revenue\".\n\n**Menu**\n- Settings: meter and price page.\n- Price table: all prices, set your own price for a month.\n- Download prices again: download now, see the changes and choose from which day to recalculate ({earliest} for the whole history).\n\nMore in the documentation (question mark at the top right).\n\n*Unofficial integration, not affiliated with OeMAG.*",
+        "title": "How OeMAG feed-in revenue works"
+      },
+      "init": {
+        "menu_options": {
+          "download": "Download prices again",
+          "help": "Help",
+          "prices": "Price table",
+          "settings": "Settings"
+        },
+        "title": "OeMAG"
+      },
+      "prices": {
+        "description": "Market price for photovoltaics in ct/kWh, newest first (until 2023 one price per quarter). Change as many values as you like and confirm once; you see the changes before they are saved.\n\n- A changed value becomes your own price and is always used.\n- Empty the field to remove your own price again; then the built-in or downloaded price applies.\n- The current month shows the price it is calculated with provisionally.\n- Decimal point or comma both work (8.842 or 8,842).\n\nOwn prices: {manual}",
+        "title": "Price table"
+      },
+      "prices_confirm": {
+        "description": "These prices change (✎ = your own price, - = no price). The revenue is then calculated again from the earliest changed month.\n\n| Month | Now | New |\n|---|---:|---:|\n{changes}",
+        "menu_options": {
+          "prices_edit": "Back to the price table",
+          "prices_save": "Save"
+        },
+        "title": "Save changes?"
+      },
+      "settings": {
+        "data": {
+          "export_statistic": "Grid feed-in meter",
+          "price_url": "Price page"
+        },
+        "data_description": {
+          "export_statistic": "Energy sensor of the electricity fed into the grid. After a change the whole revenue is calculated again.",
+          "price_url": "Page of OeMAG with the table \"Marktpreise\". Change it only if OeMAG moves the page."
+        },
+        "description": "Default price page: {default_url}",
+        "title": "Settings"
+      }
+    }
+  },
+  "services": {
+    "recalculate": {
+      "description": "Calculates the feed-in revenue again.",
+      "fields": {
+        "from_date": {
+          "description": "First day to calculate again. Leave empty to calculate everything again.",
+          "name": "From"
+        }
+      },
+      "name": "Recalculate"
+    },
+    "set_price": {
+      "description": "Sets the market price of a month by hand, for example from your OeMAG statement. It takes precedence over downloaded prices. Leave the price empty to remove a manual price. Until 2023 a price applies per quarter: for a whole quarter use the price table or set all three months.",
+      "fields": {
+        "month": {
+          "description": "Month as YYYY-MM.",
+          "name": "Month"
+        },
+        "price": {
+          "description": "Market price for photovoltaics in ct/kWh.",
+          "name": "Price"
+        }
+      },
+      "name": "Set price"
+    }
+  }
+}

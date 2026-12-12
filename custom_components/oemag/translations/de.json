@@ -1,0 +1,221 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "OeMAG ist bereits eingerichtet. Es ist nur ein Eintrag möglich."
+    },
+    "error": {
+      "not_energy_statistic": "Dieser Sensor hat keine Energie-Statistik mit fortlaufender Summe (kWh).",
+      "statistic_not_found": "Für diesen Sensor gibt es noch keine Langzeitstatistik. Bitte einen aufgezeichneten Sensor wählen."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "export_statistic": "Zähler Netzeinspeisung"
+        },
+        "data_description": {
+          "export_statistic": "Energie-Sensor des ins Netz eingespeisten Stroms, z. B. die Gesamt-Einspeisung des Wechselrichters."
+        },
+        "description": "Berechnet den Erlös deiner Netzeinspeisung mit dem monatlichen OeMAG-Marktpreis für Photovoltaik für die ganze aufgezeichnete Historie (Preise ab 2003 eingebaut) und schreibt ihn als Statistik `oemag:feed_in_revenue`. Danach im Energie-Dashboard bei der Netzeinspeisung als Vergütung auswählen.\n\nPreise, Preisseite und Neuberechnung lassen sich später unter **Konfigurieren** ändern.\n\n*Inoffizielle Integration, nicht von der OeMAG.*",
+        "title": "OeMAG Einspeiseerlös"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_price": {
+        "name": "Preis laufender Monat",
+        "state_attributes": {
+          "basis": {
+            "name": "Grundlage",
+            "state": {
+              "cap": "Obergrenze § 41 Abs. 1 ÖSG",
+              "day_ahead": "Day-Ahead mengengewichtet",
+              "floor_60": "60 % Untergrenze",
+              "quarterly": "Quartalspreis (E-Control)"
+            }
+          },
+          "month": {
+            "name": "Monat"
+          },
+          "provisional": {
+            "name": "Vorläufig",
+            "state": {
+              "false": "Nein",
+              "true": "Ja"
+            }
+          },
+          "status": {
+            "name": "Status",
+            "state": {
+              "final": "endgültig",
+              "own": "eigener Preis",
+              "provisional": "vorläufig"
+            }
+          }
+        }
+      },
+      "last_calculation": {
+        "name": "Letzte Berechnung"
+      },
+      "last_price_fetch": {
+        "name": "Letzter Preisabruf"
+      },
+      "market_price": {
+        "name": "Marktpreis zuletzt veröffentlicht",
+        "state_attributes": {
+          "basis": {
+            "name": "Grundlage",
+            "state": {
+              "cap": "Obergrenze § 41 Abs. 1 ÖSG",
+              "day_ahead": "Day-Ahead mengengewichtet",
+              "floor_60": "60 % Untergrenze",
+              "quarterly": "Quartalspreis (E-Control)"
+            }
+          },
+          "month": {
+            "name": "Monat"
+          },
+          "source": {
+            "name": "Quelle",
+            "state": {
+              "builtin": "Eingebaut",
+              "manual": "Von Hand gesetzt",
+              "web": "oem-ag.at"
+            }
+          }
+        }
+      },
+      "revenue_last_month": {
+        "name": "Erlös Vormonat"
+      },
+      "revenue_this_month": {
+        "name": "Erlös laufender Monat",
+        "state_attributes": {
+          "provisional": {
+            "name": "Vorläufig",
+            "state": {
+              "false": "Nein",
+              "true": "Ja"
+            }
+          }
+        }
+      },
+      "revenue_this_year": {
+        "name": "Erlös dieses Jahr"
+      }
+    }
+  },
+  "exceptions": {
+    "calculation_failed": {
+      "message": "Der Einspeiseerlös konnte nicht berechnet werden. Es wird beim nächsten Lauf erneut versucht; Details stehen im Protokoll."
+    },
+    "meter_missing": {
+      "message": "Für den Einspeise-Zähler {meter} gibt es keine Langzeitstatistik. Bitte unter Konfigurieren → Einstellungen neu auswählen."
+    },
+    "not_loaded": {
+      "message": "Die OeMAG-Integration ist nicht eingerichtet oder nicht geladen."
+    }
+  },
+  "issues": {
+    "meter_missing": {
+      "description": "Für den Einspeise-Zähler `{meter}` gibt es keine Langzeitstatistik mehr, z. B. weil der Sensor umbenannt oder entfernt wurde. Der Einspeiseerlös wird erst wieder berechnet, wenn das behoben ist.\n\n1. **Einstellungen → Geräte & Dienste → OeMAG → Konfigurieren → Einstellungen** öffnen.\n2. Den Einspeise-Zähler neu auswählen (bei Umbenennung den neuen Namen) und speichern.\n\nDanach wird die ganze Historie mit dem gewählten Zähler neu berechnet und diese Meldung verschwindet.",
+      "title": "OeMAG: Einspeise-Zähler {meter} nicht gefunden"
+    },
+    "price_fetch_failed": {
+      "description": "Die OeMAG-Marktpreise konnten {days} Tage hintereinander nicht von {url} gelesen werden. Der Erlös wird weiter mit den zuletzt bekannten Preisen berechnet, neue Monate bleiben daher vorläufig.\n\n1. {url} öffnen und prüfen, ob die Tabelle „Marktpreise“ angezeigt wird.\n2. Wenn die Seite funktioniert, braucht die Integration vermutlich ein Update: im Marketplace nach einem Update der OeMAG-Integration sehen.\n3. Bis dahin einen fehlenden Preis mit der Aktion `oemag.set_price` eintragen.\n\nDiese Meldung verschwindet nach dem nächsten erfolgreichen Abruf.",
+      "title": "OeMAG-Preise können nicht abgerufen werden"
+    },
+    "price_missing": {
+      "description": "Die OeMAG hat den Marktpreis für {month} noch nicht veröffentlicht, oder er konnte nicht gelesen werden. Der Monat wird vorläufig mit dem Preis des Vormonats gerechnet.\n\nDie OeMAG veröffentlicht den Preis meist in den ersten Tagen des Folgemonats auf {url}. Steht er dort schon, mit der Aktion `oemag.set_price` (Monat {month}) eintragen. Die Meldung verschwindet, sobald der Preis bekannt ist.",
+      "title": "OeMAG-Preis für {month} fehlt"
+    }
+  },
+  "options": {
+    "abort": {
+      "cannot_connect": "Die Preisseite {url} war nicht erreichbar.",
+      "no_changes": "Es wurde kein Preis geändert.",
+      "no_price_table": "Auf {url} wurde keine Preistabelle für Photovoltaik gefunden. Bitte die Adresse unter Einstellungen prüfen."
+    },
+    "error": {
+      "invalid_price": "Bitte einen Preis zwischen 0 und 100 ct/kWh eingeben: {fields}",
+      "invalid_url": "Bitte eine Adresse mit http:// oder https:// eingeben.",
+      "not_energy_statistic": "Dieser Sensor hat keine Energie-Statistik mit fortlaufender Summe (kWh).",
+      "statistic_not_found": "Für diesen Sensor gibt es noch keine Langzeitstatistik. Bitte einen aufgezeichneten Sensor wählen."
+    },
+    "step": {
+      "download": {
+        "data": {
+          "from_date": "Neu berechnen ab"
+        },
+        "data_description": {
+          "from_date": "Ab diesem Tag wird der Erlös mit den neuen Preisen neu berechnet."
+        },
+        "description": "Von {url} wurden {count} Monate gelesen. Änderungen gegenüber den aktuell verwendeten Preisen (eigene Preise bleiben):\n\n| Monat | Bisher | Neu |\n|---|---:|---:|\n{changes}\n\nWähle, ab welchem Tag der Erlös neu berechnet wird. Für die ganze Historie {earliest} wählen.",
+        "title": "Preise neu laden"
+      },
+      "help": {
+        "description": "**Was passiert**\nJede Stunde (in Minute {minute}) nimmt die Integration die eingespeiste Energie jeder Stunde aus der Langzeitstatistik deines Zählers und multipliziert sie mit dem Marktpreis des jeweiligen Monats. Die Euro-Beträge landen in der Statistik `oemag:feed_in_revenue`. Das Energie-Dashboard liest nur diese Beträge – Korrekturen erscheinen dort automatisch, auch für vergangene Monate.\n\n**Woher die Preise kommen**\n1. Von dir in der Preistabelle gesetzte Preise – haben immer Vorrang.\n2. Von der OeMAG abgerufene Preise – einmal pro Nacht zwischen 03:00 und 06:00 (jede Installation zu ihrer eigenen Uhrzeit) und nach jedem Start von Home Assistant (außer der letzte Abruf ist weniger als eine Stunde her). Schlägt ein Abruf fehl, wird er stündlich wiederholt.\n3. Eingebaute Preise – Quartals-Marktpreis der E-Control 2003–2023 (galt bei der OeMAG für jeden Monat des Quartals) und die OeMAG-Monatspreise seit 2024.\n\n**Vorläufige Monate**\nDie OeMAG veröffentlicht den Preis eines Monats erst in den ersten Tagen des Folgemonats. Bis dahin wird mit dem letzten bekannten Preis gerechnet. Sobald der echte Preis da ist, wird ab diesem Monat neu berechnet.\n\n**Energie-Dashboard**\nEnergie-Dashboard → Netz → Netzeinspeisung bearbeiten → Vergütung: „Statistik verwenden“ → „OeMAG feed-in revenue“.\n\n**Menü**\n- Einstellungen: Zähler und Preisseite.\n- Preistabelle: alle Preise, eigenen Preis für einen Monat setzen.\n- Preise neu laden: jetzt abrufen, Änderungen ansehen und wählen, ab welchem Tag neu berechnet wird ({earliest} für die ganze Historie).\n\nMehr in der Dokumentation (Fragezeichen oben rechts).\n\n*Inoffizielle Integration, nicht von der OeMAG.*",
+        "title": "So funktioniert der OeMAG-Einspeiseerlös"
+      },
+      "init": {
+        "menu_options": {
+          "download": "Preise neu laden",
+          "help": "Hilfe",
+          "prices": "Preistabelle",
+          "settings": "Einstellungen"
+        },
+        "title": "OeMAG"
+      },
+      "prices": {
+        "description": "Marktpreis Photovoltaik in ct/kWh, neueste zuerst (bis 2023 ein Preis je Quartal). Beliebig viele Werte ändern und einmal mit OK bestätigen; vor dem Speichern siehst du die Änderungen.\n\n- Ein geänderter Wert wird zu deinem eigenen Preis und hat immer Vorrang.\n- Feld leeren, um einen eigenen Preis wieder zu entfernen; dann gilt der eingebaute bzw. abgerufene Preis.\n- Der laufende Monat zeigt den Preis, mit dem vorläufig gerechnet wird.\n- Komma oder Punkt sind beide möglich (8,842 oder 8.842).\n\nEigene Preise: {manual}",
+        "title": "Preistabelle"
+      },
+      "prices_confirm": {
+        "description": "Diese Preise ändern sich (✎ = eigener Preis, - = kein Preis). Danach wird der Erlös ab dem frühesten geänderten Monat neu berechnet.\n\n| Monat | Bisher | Neu |\n|---|---:|---:|\n{changes}",
+        "menu_options": {
+          "prices_edit": "Zurück zur Preistabelle",
+          "prices_save": "Speichern"
+        },
+        "title": "Änderungen speichern?"
+      },
+      "settings": {
+        "data": {
+          "export_statistic": "Zähler Netzeinspeisung",
+          "price_url": "Preisseite"
+        },
+        "data_description": {
+          "export_statistic": "Energie-Sensor des ins Netz eingespeisten Stroms. Nach einem Wechsel wird der gesamte Erlös neu berechnet.",
+          "price_url": "Seite der OeMAG mit der Tabelle „Marktpreise“. Nur ändern, wenn die OeMAG die Seite verlegt."
+        },
+        "description": "Standard-Preisseite: {default_url}",
+        "title": "Einstellungen"
+      }
+    }
+  },
+  "services": {
+    "recalculate": {
+      "description": "Berechnet den Einspeiseerlös neu.",
+      "fields": {
+        "from_date": {
+          "description": "Erster Tag der Neuberechnung. Leer lassen, um alles neu zu berechnen.",
+          "name": "Ab"
+        }
+      },
+      "name": "Neu berechnen"
+    },
+    "set_price": {
+      "description": "Setzt den Marktpreis eines Monats von Hand, z. B. aus der OeMAG-Gutschrift. Hat Vorrang vor abgerufenen Preisen. Preis leer lassen, um einen eigenen Preis wieder zu entfernen. Bis 2023 gilt der Preis je Quartal: für ein ganzes Quartal die Preistabelle verwenden oder alle drei Monate setzen.",
+      "fields": {
+        "month": {
+          "description": "Monat als JJJJ-MM.",
+          "name": "Monat"
+        },
+        "price": {
+          "description": "Marktpreis Photovoltaik in ct/kWh.",
+          "name": "Preis"
+        }
+      },
+      "name": "Preis setzen"
+    }
+  }
+}
