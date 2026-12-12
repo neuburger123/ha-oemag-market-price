@@ -9,6 +9,7 @@ from freezegun.api import FrozenDateTimeFactory
 import pytest
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
+    async_capture_events,
 )
 from pytest_homeassistant_custom_component.components.recorder.common import (
     async_wait_recording_done,
@@ -21,6 +22,7 @@ from custom_components.oemag.const import (
     CONF_EXPORT_STATISTIC,
     CONF_PRICE_URL,
     DOMAIN,
+    EVENT_PRICE_PUBLISHED,
     ISSUE_FETCH_FAILED,
     ISSUE_METER_MISSING,
     ISSUE_PRICE_MISSING,
@@ -661,3 +663,57 @@ async def test_meter_issue_removed_when_fixed(
 
     assert issue_registry.async_get_issue(DOMAIN, ISSUE_METER_MISSING) is None
     assert entry.runtime_data.last_update_success is True
+
+
+async def test_new_price_fires_event(
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+    setup_integration: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    price_page: str,
+) -> None:
+    """A newly published month fires one event with its recalculated revenue."""
+    events = async_capture_events(hass, EVENT_PRICE_PUBLISHED)
+    coordinator = setup_integration.runtime_data
+    night = dt_util.as_utc(
+        datetime.combine(date(2026, 12, 13), coordinator.fetch_time, VIENNA)
+    )
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(
+        PRICE_URL,
+        text=price_page.replace(
+            "</tbody>",
+            "<tr><td>Dezember</td><td>10,000 ct/kWh</td><td>9,9 ct/kWh</td>"
+            "<td></td><td>Day-Ahead</td></tr></tbody>",
+        ),
+    )
+
+    freezer.move_to(night)
+    await coordinator.async_scheduled_refresh(night)
+    await hass.async_block_till_done()
+    await coordinator.async_scheduled_refresh(night + timedelta(hours=1))
+    await hass.async_block_till_done()
+
+    assert len(events) == 1
+    assert events[0].data == {
+        "month": "2026-12",
+        "price": 10.0,
+        "basis": "day_ahead",
+        "revenue": round(_hours(DECEMBER, LAST_FULL_HOUR) * 0.1, 2),
+    }
+
+
+async def test_no_event_for_known_or_old_prices(
+    hass: HomeAssistant,
+    setup_integration: MockConfigEntry,
+) -> None:
+    """Setup with built-in prices and long past months fire no event."""
+    events = async_capture_events(hass, EVENT_PRICE_PUBLISHED)
+    coordinator = setup_integration.runtime_data
+
+    await coordinator.async_apply_downloaded_prices(
+        {"2002-12": MonthPrice(3.0, None, SOURCE_WEB)}, date(2026, 12, 1)
+    )
+    await hass.async_block_till_done()
+
+    assert events == []

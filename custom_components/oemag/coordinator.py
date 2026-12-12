@@ -39,6 +39,8 @@ from .const import (
     CONF_MANUAL_PRICES,
     CONF_PRICE_URL,
     DOMAIN,
+    EVENT_MAX_AGE_MONTHS,
+    EVENT_PRICE_PUBLISHED,
     FETCH_AFTER_RELOAD,
     FETCH_ISSUE_AFTER,
     FETCH_RETRY_INTERVAL,
@@ -144,6 +146,7 @@ class OemagCoordinator(DataUpdateCoordinator[OemagData]):
             hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}"
         )
         self._web: dict[str, MonthPrice] = {}
+        self._published: set[str] = set()
         self._used_prices: dict[str, float] | None = None
         self._signature: str | None = None
         self._last_fetch: datetime | None = None
@@ -281,7 +284,7 @@ class OemagCoordinator(DataUpdateCoordinator[OemagData]):
         self, prices: dict[str, MonthPrice], from_date: date
     ) -> None:
         """Use downloaded prices and recalculate from a day."""
-        self._web.update(prices)
+        self._store_web_prices(prices)
         self._fetch_succeeded(dt_util.utcnow())
         self._add_recalculation(self._local_midnight(from_date))
         await self.async_refresh()
@@ -367,6 +370,7 @@ class OemagCoordinator(DataUpdateCoordinator[OemagData]):
             self._signature = signature
             self._last_calculation = now
             await self._async_save()
+            await self._async_fire_published(local_now)
             self._update_price_issue(local_now)
             return await self._async_build_data(local_now)
 
@@ -420,9 +424,15 @@ class OemagCoordinator(DataUpdateCoordinator[OemagData]):
                     },
                 )
             return False
-        self._web.update(web)
+        self._store_web_prices(web)
         self._fetch_succeeded(now)
         return True
+
+    def _store_web_prices(self, web: dict[str, MonthPrice]) -> None:
+        """Keep downloaded prices and note the months that are new."""
+        known = self.base_prices
+        self._published.update(key for key in web if key not in known)
+        self._web.update(web)
 
     def _update_price_issue(self, local_now: datetime) -> None:
         """Warn when the price of the previous month is still missing."""
@@ -502,6 +512,32 @@ class OemagCoordinator(DataUpdateCoordinator[OemagData]):
             [StatisticData(start=r.start, state=r.revenue, sum=r.total) for r in rows],
         )
         await instance.async_block_till_done()
+
+    async def _async_fire_published(self, local_now: datetime) -> None:
+        """Fire an event for each newly published month, with its revenue."""
+        published, self._published = sorted(self._published), set()
+        index = local_now.year * 12 + local_now.month - 1 - EVENT_MAX_AGE_MONTHS
+        oldest = month_key(index // 12, index % 12 + 1)
+        prices = self.base_prices
+        for key in published:
+            if key < oldest or key not in prices:
+                continue
+            year, month = (int(part) for part in key.split("-"))
+            start = self._month_start(key)
+            end = self._month_start(month_key(year + month // 12, month % 12 + 1))
+            revenue = await get_instance(self.hass).async_add_executor_job(
+                self._revenue_between, start, end
+            )
+            price = prices[key]
+            self.hass.bus.async_fire(
+                EVENT_PRICE_PUBLISHED,
+                {
+                    "month": key,
+                    "price": price.ct_per_kwh,
+                    "basis": price.basis,
+                    "revenue": revenue,
+                },
+            )
 
     def _revenue_between(self, start: datetime, end: datetime) -> float:
         result = statistic_during_period(

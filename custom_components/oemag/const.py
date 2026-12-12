@@ -26,6 +26,13 @@ FETCH_ISSUE_AFTER = timedelta(days=3)
 # A reload within this time after a download does not download again.
 FETCH_AFTER_RELOAD = timedelta(hours=1)
 
+# Fired once for each newly published monthly price, after the revenue of that
+# month has been recalculated with it.
+EVENT_PRICE_PUBLISHED = f"{DOMAIN}_price_published"
+# Only months this many months before the current one or later fire the event,
+# so a first download long after a release does not fire one per missing month.
+EVENT_MAX_AGE_MONTHS = 3
+
 ISSUE_FETCH_FAILED = "price_fetch_failed"
 ISSUE_PRICE_MISSING = "price_missing"
 ISSUE_METER_MISSING = "meter_missing"

@@ -26,6 +26,8 @@ as a statistic the Energy Dashboard uses directly.
 - **Your full history:** all past hours of your feed-in meter are calculated during setup.
 - **Provisional months become final:** the current month is calculated with the latest known
   price and recalculated automatically as soon as OeMAG publishes the real one.
+- **Notification when a new price is out:** the event `oemag_price_published` carries the
+  month, the price and your revenue of that month.
 - **Your own prices:** a price table with every month; set a value from your OeMAG statement and
   it is used from then on.
 - **Automatic updates:** new hours every hour, prices once a night (and after a start of Home Assistant,
@@ -162,6 +164,34 @@ state_content:
 | `oemag.set_price` | Sets your own price of a month (`month: "2023-12"`, `price: 12.464`); without `price` the own price is removed. Until 2023 prices apply per quarter, so set all three months or use the price table. |
 
 Both actions require an administrator.
+
+## Events
+
+When OeMAG publishes the price of a new month, the integration recalculates that month and then
+fires the event `oemag_price_published`:
+
+| Field | Example | Meaning |
+| --- | --- | --- |
+| `month` | `"2026-11"` | the month of the new price |
+| `price` | `14.874` | the published price in ct/kWh |
+| `basis` | `"day_ahead"` | how OeMAG determined the price, if stated |
+| `revenue` | `48.27` | your revenue of that month in EUR, with the new price |
+
+Only months up to three months back fire the event, so a first download never floods you with
+old months. A notification to your phone:
+
+```yaml
+triggers:
+  - trigger: event
+    event_type: oemag_price_published
+actions:
+  - action: notify.mobile_app_your_phone
+    data:
+      title: "OeMAG price {{ trigger.event.data.month }}"
+      message: >-
+        {{ trigger.event.data.price }} ct/kWh,
+        revenue {{ trigger.event.data.revenue }} €
+```
 
 ## FAQ
 

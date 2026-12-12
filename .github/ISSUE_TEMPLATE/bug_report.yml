@@ -1,0 +1,42 @@
+name: Bug report
+description: Something does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check the [FAQ](https://github.com/neuburger123/ha-oemag-market-price#faq) first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.2"
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: >-
+        Settings → Devices & services → OeMAG → ⋮ → Download diagnostics, then drag the file here.
+        It contains your meter's entity ID and the prices, nothing else.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log
+      description: Lines from Settings → System → Logs that mention oemag.
+      render: text
