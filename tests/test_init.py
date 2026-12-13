@@ -717,3 +717,34 @@ async def test_no_event_for_known_or_old_prices(
     await hass.async_block_till_done()
 
     assert events == []
+
+
+async def test_new_builtin_prices_keep_manual_prices(
+    hass: HomeAssistant, setup_integration: MockConfigEntry
+) -> None:
+    """A release with a changed prices.json does not replace the user's prices."""
+    await hass.services.async_call(
+        DOMAIN,
+        OemagService.SET_PRICE,
+        {OemagServiceArgument.MONTH: "2026-11", OemagServiceArgument.PRICE: 12.0},
+        blocking=True,
+    )
+    await async_wait_recording_done(hass)
+
+    # The update replaces the built-in table, then Home Assistant restarts.
+    coordinator = setup_integration.runtime_data
+    builtin = dict(coordinator.base_prices)
+    builtin["2026-11"] = MonthPrice(20.0, "cap", "built-in")
+    with patch("custom_components.oemag.coordinator.BUILTIN_PRICES", builtin):
+        await hass.config_entries.async_reload(setup_integration.entry_id)
+        await hass.async_block_till_done()
+        await async_wait_recording_done(hass)
+
+        coordinator = setup_integration.runtime_data
+        assert coordinator.prices["2026-11"] == MonthPrice(12.0, None, SOURCE_MANUAL)
+
+    assert setup_integration.options["manual_prices"] == {"2026-11": 12.0}
+    november = datetime(2026, 10, 31, 23, tzinfo=UTC)
+    assert await _revenue(hass, november, DECEMBER) == round(
+        _hours(november, DECEMBER) * 0.12, 4
+    )

@@ -1,0 +1,60 @@
+name: Update prices
+
+# OeMAG publishes the price of a month in the first days of the next one.
+# This opens a pull request that adds it to prices.json; it never merges.
+on:
+  schedule:
+    - cron: "0 6 1-10 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-prices
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      # Fine-grained token for this repository only (Contents and Pull requests:
+      # read and write). Pull requests opened with the default GITHUB_TOKEN would
+      # not start the validation workflow.
+      TOKEN: ${{ secrets.PRICE_UPDATE_TOKEN }}
+    steps:
+      - name: Check token
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Secret PRICE_UPDATE_TOKEN is missing."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.PRICE_UPDATE_TOKEN }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - id: update
+        run: python scripts/update_prices.py --body "$RUNNER_TEMP/body.md" --message "$RUNNER_TEMP/message.txt"
+
+      - name: Open or update the pull request
+        if: steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.PRICE_UPDATE_TOKEN }}
+          TITLE: ${{ steps.update.outputs.title }}
+          BRANCH: ${{ steps.update.outputs.branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898237+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -q -a -F "$RUNNER_TEMP/message.txt"
+          git push -q --force origin "$BRANCH"
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi
