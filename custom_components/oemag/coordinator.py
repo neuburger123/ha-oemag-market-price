@@ -526,7 +526,7 @@ class OemagCoordinator(DataUpdateCoordinator[OemagData]):
             start = self._month_start(key)
             end = self._month_start(month_key(year + month // 12, month % 12 + 1))
             revenue = await get_instance(self.hass).async_add_executor_job(
-                self._revenue_between, start, end
+                self._month_revenue, start, end
             )
             price = prices[key]
             self.hass.bus.async_fire(
@@ -538,6 +538,15 @@ class OemagCoordinator(DataUpdateCoordinator[OemagData]):
                     "revenue": revenue,
                 },
             )
+
+    def _month_revenue(self, start: datetime, end: datetime) -> float:
+        """Calculate a month's revenue from the meter, not the written statistic.
+
+        The statistic may not be committed yet right after it was written.
+        """
+        hours = [hour for hour in self._feed_in_since(start) if hour.start < end]
+        rows = compute_revenue(hours, self.prices, self.tz, 0.0)
+        return round(sum(row.revenue for row in rows), 2)
 
     def _revenue_between(self, start: datetime, end: datetime) -> float:
         result = statistic_during_period(
