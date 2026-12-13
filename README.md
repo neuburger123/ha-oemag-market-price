@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/neuburger123/ha-oemag-market-price/main/custom_components/oemag/brand/icon@2x.png" alt="OeMAG Feed-in Revenue icon" width="128" align="right">
+
 # OeMAG Feed-in Revenue for Home Assistant
 
 [![Release](https://img.shields.io/github/v/release/neuburger123/ha-oemag-market-price)](https://github.com/neuburger123/ha-oemag-market-price/releases/latest)
