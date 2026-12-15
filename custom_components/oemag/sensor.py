@@ -84,6 +84,15 @@ SENSORS: tuple[OemagSensorDescription, ...] = (
         value_fn=lambda d: d.revenue_this_year,
     ),
     OemagSensorDescription(
+        key="revenue_total",
+        translation_key="revenue_total",
+        device_class=SensorDeviceClass.MONETARY,
+        native_unit_of_measurement=STATISTIC_UNIT,
+        suggested_display_precision=2,
+        value_fn=lambda d: d.revenue_total,
+        attributes_fn=lambda d: {"provisional": d.current_provisional},
+    ),
+    OemagSensorDescription(
         key="last_price_fetch",
         translation_key="last_price_fetch",
         device_class=SensorDeviceClass.TIMESTAMP,

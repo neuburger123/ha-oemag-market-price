@@ -143,6 +143,7 @@ Entity IDs are the same in every language; the names shown are translated.
 | Revenue this month | `sensor.oemag_revenue_this_month` | EUR, from the statistic |
 | Revenue last month | `sensor.oemag_revenue_last_month` | EUR, from the statistic |
 | Revenue this year | `sensor.oemag_revenue_this_year` | EUR, from the statistic |
+| Revenue since start | `sensor.oemag_revenue_total` | EUR, from the statistic, since the configured start date |
 | Last price download | `sensor.oemag_last_price_fetch` | diagnostic |
 | Last calculation | `sensor.oemag_last_calculation` | diagnostic, disabled by default |
 

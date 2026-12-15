@@ -112,6 +112,7 @@ class OemagData:
     revenue_this_month: float
     revenue_last_month: float
     revenue_this_year: float
+    revenue_total: float
     last_fetch: datetime | None
     last_calculation: datetime | None
 
@@ -566,7 +567,7 @@ class OemagCoordinator(DataUpdateCoordinator[OemagData]):
         year_start = month_start.replace(month=1)
         now = dt_util.as_utc(local_now)
 
-        def revenues() -> tuple[float, float, float]:
+        def revenues() -> tuple[float, float, float, float]:
             return (
                 self._revenue_between(self._local_midnight(month_start), now),
                 self._revenue_between(
@@ -574,9 +575,10 @@ class OemagCoordinator(DataUpdateCoordinator[OemagData]):
                     self._local_midnight(month_start),
                 ),
                 self._revenue_between(self._local_midnight(year_start), now),
+                self._revenue_between(self.start_time, now),
             )
 
-        this_month, last_month, this_year = await get_instance(
+        this_month, last_month, this_year, total = await get_instance(
             self.hass
         ).async_add_executor_job(revenues)
 
@@ -590,6 +592,7 @@ class OemagCoordinator(DataUpdateCoordinator[OemagData]):
             revenue_this_month=this_month,
             revenue_last_month=last_month,
             revenue_this_year=this_year,
+            revenue_total=total,
             last_fetch=self._last_fetch,
             last_calculation=self._last_calculation,
         )

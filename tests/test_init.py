@@ -101,6 +101,11 @@ async def test_setup_writes_statistic(
     assert float(state.state) == round(december * PRICE_NOVEMBER, 2)
     assert state.attributes["provisional"] is True
 
+    total = hass.states.get("sensor.oemag_revenue_total")
+    assert total is not None
+    assert float(total.state) == round(hours * PRICE_NOVEMBER, 2)
+    assert total.attributes["provisional"] is True
+
     price = hass.states.get(MARKET_PRICE)
     assert price is not None
     assert float(price.state) == 14.874
@@ -130,6 +135,11 @@ async def test_set_price_recalculates_month(
     assert await _revenue(hass, DECEMBER, LAST_FULL_HOUR) == round(december * 0.1, 4)
     assert await _revenue(hass, FIRST_HOUR, DECEMBER) == round(
         _hours(FIRST_HOUR, DECEMBER) * PRICE_NOVEMBER, 4
+    )
+    total = hass.states.get("sensor.oemag_revenue_total")
+    assert total is not None
+    assert float(total.state) == round(
+        _hours(FIRST_HOUR, DECEMBER) * PRICE_NOVEMBER + december * 0.1, 2
     )
     state = hass.states.get("sensor.oemag_current_price")
     assert state is not None

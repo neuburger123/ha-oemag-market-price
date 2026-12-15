@@ -102,6 +102,18 @@
       },
       "revenue_this_year": {
         "name": "Revenue this year"
+      },
+      "revenue_total": {
+        "name": "Revenue since start",
+        "state_attributes": {
+          "provisional": {
+            "name": "Provisional",
+            "state": {
+              "false": "No",
+              "true": "Yes"
+            }
+          }
+        }
       }
     }
   },
