@@ -3,12 +3,11 @@
 import asyncio
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta, tzinfo
 from functools import partial
 import logging
 import random
 from typing import Any
-from zoneinfo import ZoneInfo
 
 import aiohttp
 
@@ -49,7 +48,6 @@ from .const import (
     ISSUE_FETCH_FAILED,
     ISSUE_METER_MISSING,
     ISSUE_PRICE_MISSING,
-    PRICE_TIMEZONE,
     PRICE_URL,
     STATISTIC_ID,
     STATISTIC_NAME,
@@ -137,12 +135,14 @@ class OemagCoordinator(DataUpdateCoordinator[OemagData]):
 
     config_entry: OemagConfigEntry
 
-    def __init__(self, hass: HomeAssistant, entry: OemagConfigEntry) -> None:
-        """Initialize the coordinator."""
+    def __init__(
+        self, hass: HomeAssistant, entry: OemagConfigEntry, tz: tzinfo
+    ) -> None:
+        """Initialize the coordinator; tz is the zone of the OeMAG prices."""
         super().__init__(
             hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=None
         )
-        self.tz = ZoneInfo(PRICE_TIMEZONE)
+        self.tz = tz
         self._store: Store[dict[str, Any]] = Store(
             hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}"
         )

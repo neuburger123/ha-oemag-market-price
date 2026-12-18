@@ -1,17 +1,21 @@
 """OeMAG feed-in revenue for Home Assistant."""
 
+from datetime import tzinfo
+
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv, issue_registry as ir
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.helpers.start import async_at_started
 from homeassistant.helpers.typing import ConfigType
+from homeassistant.util import dt as dt_util
 
 from .const import (
     DOMAIN,
     ISSUE_FETCH_FAILED,
     ISSUE_METER_MISSING,
     ISSUE_PRICE_MISSING,
+    PRICE_TIMEZONE,
     RUN_MINUTE,
 )
 from .coordinator import OemagConfigEntry, OemagCoordinator
@@ -28,9 +32,17 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     return True
 
 
+async def _async_price_time_zone() -> tzinfo:
+    """Return the time zone of the OeMAG prices without blocking the loop."""
+    tz = await dt_util.async_get_time_zone(PRICE_TIMEZONE)
+    if tz is None:
+        raise RuntimeError(f"Time zone {PRICE_TIMEZONE} is not available")
+    return tz
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: OemagConfigEntry) -> bool:
     """Set up OeMAG from a config entry."""
-    coordinator = OemagCoordinator(hass, entry)
+    coordinator = OemagCoordinator(hass, entry, await _async_price_time_zone())
     await coordinator.async_load()
     entry.runtime_data = coordinator
 
@@ -67,6 +79,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: OemagConfigEntry) -> bo
 
 async def async_remove_entry(hass: HomeAssistant, entry: OemagConfigEntry) -> None:
     """Remove the revenue statistic, stored prices and repair issues."""
-    await OemagCoordinator(hass, entry).async_remove_data()
+    coordinator = OemagCoordinator(hass, entry, await _async_price_time_zone())
+    await coordinator.async_remove_data()
     for issue in (ISSUE_FETCH_FAILED, ISSUE_METER_MISSING, ISSUE_PRICE_MISSING):
         ir.async_delete_issue(hass, DOMAIN, issue)
